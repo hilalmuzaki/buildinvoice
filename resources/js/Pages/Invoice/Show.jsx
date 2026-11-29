@@ -36,14 +36,14 @@ export default function Show({ invoice }) {
         <AuthenticatedLayout
             header={
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                        <Link href={route('invoices.index')} className="text-gray-400 hover:text-gray-600 text-sm">← Invoices</Link>
-                        <h2 className="text-xl font-semibold text-gray-800">{invoice.invoice_number}</h2>
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                        <Link href={route('invoices.index')} className="text-gray-400 hover:text-gray-600 text-sm shrink-0">To Invoices</Link>
+                        <h2 className="text-lg sm:text-xl font-semibold text-gray-800">{invoice.invoice_number}</h2>
                         <span className={`inline-block rounded-full border px-3 py-0.5 text-xs font-semibold capitalize ${STATUS_STYLES[invoice.status] ?? 'bg-gray-100 text-gray-600'}`}>
                             {invoice.status}
                         </span>
                     </div>
-                    <div className="flex gap-2 print:hidden">
+                    <div className="flex flex-wrap gap-2 print:hidden">
                         <button
                             onClick={() => window.print()}
                             className="rounded-md border border-gray-300 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-widest text-gray-700 hover:bg-gray-50 transition"
@@ -82,10 +82,10 @@ export default function Show({ invoice }) {
 
             <div className="py-8 bg-gray-100 min-h-screen">
                 <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-                    <div className="invoice-paper rounded-lg bg-white shadow-sm border border-gray-200 p-8 sm:p-12">
+                    <div className="invoice-paper rounded-lg bg-white shadow-sm border border-gray-200 p-5 sm:p-8 lg:p-12">
 
                         {/* ══════ HEADER ══════ */}
-                        <div className="flex flex-wrap justify-between items-start gap-6 mb-8">
+                        <div className="flex flex-col sm:flex-row sm:flex-wrap justify-between items-start gap-4 sm:gap-6 mb-6 sm:mb-8">
                             {/* Logo + Company */}
                             <div className="flex items-start gap-4">
                                 <ApplicationLogo className="h-12 w-auto fill-current text-primary" />
@@ -106,8 +106,8 @@ export default function Show({ invoice }) {
                             </div>
 
                             {/* Invoice Title + Number */}
-                            <div className="text-right">
-                                <h1 className="text-4xl font-black tracking-tight text-primary uppercase">INVOICE</h1>
+                            <div className="sm:text-right">
+                                <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-primary uppercase">INVOICE</h1>
                                 <p className="mt-1 text-base font-mono font-semibold text-gray-700">{invoice.invoice_number}</p>
                                 <div className="mt-3 text-xs text-gray-500 space-y-0.5">
                                     <div className="flex justify-end gap-6">
@@ -131,7 +131,7 @@ export default function Show({ invoice }) {
                         </div>
 
                         {/* ══════ BILL FROM / BILL TO ══════ */}
-                        <div className="grid grid-cols-2 gap-8 mb-8 p-5 bg-gray-50 rounded-lg border border-gray-100">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 mb-6 sm:mb-8 p-4 sm:p-5 bg-gray-50 rounded-lg border border-gray-100">
                             <div>
                                 <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">From</p>
                                 <p className="font-semibold text-gray-900">{issuer?.company_name || issuer?.name}</p>
@@ -155,8 +155,8 @@ export default function Show({ invoice }) {
                         </div>
 
                         {/* ══════ LINE ITEMS TABLE ══════ */}
-                        <div className="mb-8">
-                            <table className="w-full text-sm border-collapse">
+                        <div className="mb-6 sm:mb-8 overflow-x-auto -mx-5 sm:-mx-8 lg:-mx-12 px-5 sm:px-8 lg:px-12">
+                            <table className="w-full min-w-[480px] text-sm border-collapse">
                                 <thead>
                                     <tr className="bg-primary text-white1">
                                         <th className="px-4 py-3 text-left font-semibold rounded-tl-md">#</th>
