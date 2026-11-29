@@ -159,9 +159,9 @@ export default function Show({ invoice }) {
                             <table className="w-full min-w-[480px] text-sm border-collapse">
                                 <thead>
                                     <tr className="bg-primary text-white1">
-                                        <th className="px-4 py-3 text-left font-semibold rounded-tl-md">#</th>
+                                        <th className="px-4 py-3 text-left font-semibold rounded-tl-md">No</th>
                                         <th className="px-4 py-3 text-left font-semibold">Item / Description</th>
-                                        <th className="px-4 py-3 text-right font-semibold">Qty</th>
+                                        <th className="px-4 py-3 text-right font-semibold">Quantity</th>
                                         <th className="px-4 py-3 text-right font-semibold">Unit Price</th>
                                         <th className="px-4 py-3 text-right font-semibold rounded-tr-md">Amount</th>
                                     </tr>
@@ -220,7 +220,7 @@ export default function Show({ invoice }) {
                                         <thead>
                                             <tr className="border-b border-green-200">
                                                 <th className="px-4 py-2 text-left text-xs font-semibold text-green-800">Payment Method</th>
-                                                <th className="px-4 py-2 text-left text-xs font-semibold text-green-800">Transaction #</th>
+                                                <th className="px-4 py-2 text-left text-xs font-semibold text-green-800">Transaction ID</th>
                                                 <th className="px-4 py-2 text-left text-xs font-semibold text-green-800">Date</th>
                                                 <th className="px-4 py-2 text-right text-xs font-semibold text-green-800">Amount</th>
                                             </tr>
