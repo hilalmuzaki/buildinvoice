@@ -1,4 +1,4 @@
-export default function ApplicationLogo(props) {
+export default function ApplicationLogo({ className, ...props }) {
     return (
         <img
             {...props}

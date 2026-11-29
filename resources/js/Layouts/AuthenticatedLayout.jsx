@@ -19,7 +19,7 @@ export default function AuthenticatedLayout({ header, children }) {
                         <div className="flex">
                             <div className="flex shrink-0 items-center">
                                 <Link
-                                    href={route("home")}
+                                    href={route("invoices.index")}
                                     className="bg-white1/10 my-3"
                                 >
                                     <ApplicationLogo className="flex w-16 sm:w-[72px] lg:w-[92px] h-auto" />

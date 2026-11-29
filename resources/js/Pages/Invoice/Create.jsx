@@ -15,7 +15,7 @@ function formatNumber(val) {
     return n.toFixed(2);
 }
 
-export default function Create({ issuer, defaultIssueDate, suggestedNumber }) {
+export default function Create({ defaultIssueDate, suggestedNumber }) {
     const { data, setData, post, processing, errors } = useForm({
         issue_date:      defaultIssueDate,
         due_date:        '',
