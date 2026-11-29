@@ -26,6 +26,11 @@ class ProfileUpdateRequest extends FormRequest
                 'max:255',
                 Rule::unique(User::class)->ignore($this->user()->id),
             ],
+            'company_name'    => ['nullable', 'string', 'max:255'],
+            'company_address' => ['nullable', 'string'],
+            'company_phone'   => ['nullable', 'string', 'max:50'],
+            'company_website' => ['nullable', 'string', 'max:255'],
+            'company_tax_id'  => ['nullable', 'string', 'max:100'],
         ];
     }
 }

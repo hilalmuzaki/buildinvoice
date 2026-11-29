@@ -14,8 +14,13 @@ export default function UpdateProfileInformation({
 
     const { data, setData, patch, errors, processing, recentlySuccessful } =
         useForm({
-            name: user.name,
-            email: user.email,
+            name:             user.name,
+            email:            user.email,
+            company_name:     user.company_name ?? '',
+            company_address:  user.company_address ?? '',
+            company_phone:    user.company_phone ?? '',
+            company_website:  user.company_website ?? '',
+            company_tax_id:   user.company_tax_id ?? '',
         });
 
     const submit = (e) => {
@@ -32,7 +37,7 @@ export default function UpdateProfileInformation({
                 </h2>
 
                 <p className="mt-1 text-sm text-gray-600">
-                    Update your account's profile information and email address.
+                    Update your account's profile information, email address, and business details used on invoices.
                 </p>
             </header>
 
@@ -67,6 +72,73 @@ export default function UpdateProfileInformation({
                     />
 
                     <InputError className="mt-2" message={errors.email} />
+                </div>
+
+                {/* ── Business / Issuer Details ── */}
+                <div className="border-t border-gray-200 pt-6">
+                    <p className="text-sm font-semibold text-gray-700 mb-4">Business Details <span className="font-normal text-gray-500">(shown on invoices)</span></p>
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div>
+                            <InputLabel htmlFor="company_name" value="Company / Business Name" />
+                            <TextInput
+                                id="company_name"
+                                className="mt-1 block w-full"
+                                value={data.company_name}
+                                onChange={e => setData('company_name', e.target.value)}
+                                placeholder="Your Company Ltd."
+                            />
+                            <InputError className="mt-2" message={errors.company_name} />
+                        </div>
+
+                        <div>
+                            <InputLabel htmlFor="company_phone" value="Business Phone" />
+                            <TextInput
+                                id="company_phone"
+                                className="mt-1 block w-full"
+                                value={data.company_phone}
+                                onChange={e => setData('company_phone', e.target.value)}
+                                placeholder="+1 234 567 8900"
+                            />
+                            <InputError className="mt-2" message={errors.company_phone} />
+                        </div>
+
+                        <div>
+                            <InputLabel htmlFor="company_website" value="Website" />
+                            <TextInput
+                                id="company_website"
+                                className="mt-1 block w-full"
+                                value={data.company_website}
+                                onChange={e => setData('company_website', e.target.value)}
+                                placeholder="https://yourcompany.com"
+                            />
+                            <InputError className="mt-2" message={errors.company_website} />
+                        </div>
+
+                        <div>
+                            <InputLabel htmlFor="company_tax_id" value="Tax ID / NPWP" />
+                            <TextInput
+                                id="company_tax_id"
+                                className="mt-1 block w-full"
+                                value={data.company_tax_id}
+                                onChange={e => setData('company_tax_id', e.target.value)}
+                                placeholder="12.345.678.9-012.000"
+                            />
+                            <InputError className="mt-2" message={errors.company_tax_id} />
+                        </div>
+
+                        <div className="sm:col-span-2">
+                            <InputLabel htmlFor="company_address" value="Business Address" />
+                            <textarea
+                                id="company_address"
+                                rows={3}
+                                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary text-sm"
+                                value={data.company_address}
+                                onChange={e => setData('company_address', e.target.value)}
+                                placeholder="Street, City, State/Province, Country"
+                            />
+                            <InputError className="mt-2" message={errors.company_address} />
+                        </div>
+                    </div>
                 </div>
 
                 {mustVerifyEmail && user.email_verified_at === null && (
