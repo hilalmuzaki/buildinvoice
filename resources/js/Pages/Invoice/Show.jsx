@@ -273,7 +273,7 @@ export default function Show({ invoice }) {
 
                         {/* ══════ THANK YOU ══════ */}
                         <div className="text-center">
-                            <p className="text-xl font-semibold text-primary">Thank you for your business!</p>
+                            <p className="text-xl font-semibold text-primary">Thank you for the collaboration!</p>
                             <p className="mt-1 text-sm text-gray-500">
                                 We appreciate your trust and look forward to working with you again.
                             </p>
