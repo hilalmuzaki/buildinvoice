@@ -1,3 +1,190 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* text - start */
+.platform-name-1 {
+    @apply text-[20px] sm:text-[22px] lg:text-[24px] leading-[0px];
+}
+
+.title-1 {
+    @apply text-[24px] leading-[32px] sm:text-[30px] sm:leading-[36px] lg:text-[36px] lg:leading-[40px];
+}
+
+.body-1 {
+    @apply text-[14px] leading-[20px] sm:text-[16px] sm:leading-[24px] lg:text-[18px];
+}
+
+.notes-1 {
+    @apply text-[12px] leading-[16px];
+}
+
+.notes-green-1 {
+    @apply text-[12px] leading-[16px] text-green2;
+}
+
+.notes-red-1 {
+    @apply text-[12px] leading-[16px] text-red2;
+}
+
+.info-1 {
+    @apply text-[10px] sm:text-[11px] lg:text-[12px] opacity-70;
+}
+
+.info-green-1 {
+    @apply text-[10px] sm:text-[11px] lg:text-[12px] text-green2 opacity-70;
+}
+
+.info-red-1 {
+    @apply text-[10px] sm:text-[11px] lg:text-[12px] text-red2 opacity-70;
+}
+/* text - end */
+
+/* global - start */
+.div-context-parent-1 {
+    @apply flex flex-col w-full h-fit gap-[16px];
+}
+
+.div-context-child-1 {
+    @apply flex flex-col w-full h-fit gap-[8px] overflow-x-auto;
+}
+
+.div-context-no_gap-1 {
+    @apply flex flex-col w-full h-fit gap-[0px] overflow-x-auto;
+}
+/* global - end */
+
+/* layouts - start */
+
+/* layouts - end */
+
+/* navigation - start */
+.nav-group-1 {
+    @apply border-b border-secondary/40 bg-primary text-white1 py-2 sm:py-0 fixed z-[99999] w-full;
+}
+
+.nav-desktop-parent-1 {
+    @apply flex px-4 sm:px-10 lg:px-20 justify-between;
+}
+
+.nav-desktop-child-1 {
+    @apply flex gap-[50px];
+}
+
+.nav-desktop-link_group-1 {
+    @apply hidden gap-[50px] sm:flex;
+}
+
+.nav-link-1 {
+    @apply inline-flex items-center p-5 text-sm font-medium hover:bg-black1/5 text-black1/60 hover:text-black1 transition duration-150 ease-in-out focus:outline-none;
+}
+
+.nav-link-2 {
+    @apply inline-flex items-center px-3 py-1.5 rounded-xl text-sm font-medium hover:bg-black1/5 text-black1/60 hover:text-black1 transition duration-150 ease-in-out focus:outline-none;
+}
+/* navigation - end */
+
+/* body - start */
+.top-section-parent-1 {
+    @apply flex flex-col w-full pt-32 lg:pt-36 pb-24 px-4 sm:px-28 lg:px-36 gap-[48px] sm:gap-[64px] lg:gap-[80px] overflow-auto;
+}
+
+.hero_section-parent-1 {
+    @apply flex flex-col w-full pt-32 lg:pt-36 pb-8 px-4 sm:px-28 lg:px-36 gap-[48px] sm:gap-[64px] lg:gap-[80px] overflow-auto bg-primary text-white1 fill-white1 rounded-bl-[10%] rounded-br-[10%] sm:rounded-bl-[15%] sm:rounded-br-[15%];
+}
+
+.section-parent-1 {
+    @apply flex flex-col w-full py-20 px-4 sm:px-28 lg:px-36 gap-[48px] sm:gap-[64px] lg:gap-[80px] overflow-auto;
+}
+
+.section-child-1 {
+    @apply flex flex-col w-full h-fit gap-[24px];
+}
+
+.div-row-context-child-1 {
+    @apply flex flex-row w-full h-fit gap-[8px];
+}
+
+.div-grid-cols-235-1 {
+    @apply grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 w-full h-fit items-start gap-[24px];
+}
+
+.div-grid-cols-112-1 {
+    @apply grid grid-cols-1 lg:grid-cols-2 w-full h-fit items-start gap-[24px];
+}
+
+.div-grid-cols-122-1 {
+    @apply grid grid-cols-1 sm:grid-cols-2 w-full h-fit items-start gap-[24px];
+}
+
+.div-grid-cols-123-1 {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 w-full h-fit items-start gap-[24px];
+}
+
+.div-grid-cols-124-1 {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 w-full h-fit items-start gap-[24px];
+}
+
+.hero-group-category-1 {
+    @apply grid overflow-x-auto w-full h-fit items-start gap-[24px];
+    grid-template-columns: repeat(var(--category-cols, 6), minmax(80px, 1fr));
+}
+/* body - end */
+
+/* button - start */
+.nav-button-icon-parent {
+    @apply p-1.5 justify-center items-center rounded-full hover:bg-secondary/40;
+}
+
+.nav-button-icon-child {
+    @apply size-5;
+}
+
+.button-icon {
+    @apply size-6 hover:opacity-50;
+}
+
+.parent-button-fit-1 {
+    @apply flex flex-col w-fit h-fit rounded-lg lg:rounded-xl px-[16px] py-[8px] bg-primary text-white1/80 hover:opacity-60;
+}
+
+.parent-button-fit-2 {
+    @apply flex flex-col w-fit h-fit bg-transparent border border-primary rounded-lg lg:rounded-xl px-[16px] py-[8px] hover:bg-primary hover:text-white1/80;
+}
+
+.parent-cta-1 {
+    @apply flex flex-col w-fit h-fit rounded-lg lg:rounded-xl px-[16px] py-[8px] bg-secondary text-black1/80 hover:opacity-60;
+}
+
+.parent-cta-2 {
+    @apply flex flex-col w-fit h-fit bg-transparent border border-secondary rounded-lg lg:rounded-xl px-[16px] py-[8px] hover:bg-secondary hover:text-black1/80;
+}
+/* button - end */
+
+/* card - start */
+.card-parent-1 {
+    @apply flex flex-col w-full h-fit p-[24px] gap-[24px] self-start bg-primary text-white1 hover:bg-secondary hover:text-black1 rounded-2xl lg:rounded-3xl;
+}
+
+.card-parent-2 {
+    @apply flex flex-col w-full h-fit p-[24px] gap-[24px] self-start border border-primary text-black1 rounded-2xl lg:rounded-3xl;
+}
+
+.card_post-parent-1 {
+    @apply flex flex-col w-full h-fit gap-[16px] self-start bg-primary text-white1 hover:bg-secondary hover:text-black1 rounded-2xl lg:rounded-3xl cursor-pointer;
+}
+
+.card_post-text_area-1 {
+    @apply flex flex-col w-full h-fit px-[20px] pb-[20px] gap-[24px];
+}
+/* card - end */
+
+/* footer - start */
+
+/* footer - end */
+
+/* other - start */
+.rule-color-1 {
+    @apply bg-secondary/30 border-secondary/30;
+}
+/* other - end */
