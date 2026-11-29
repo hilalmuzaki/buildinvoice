@@ -22,7 +22,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                     href={route("invoices.index")}
                                     className="bg-white1/10 my-3"
                                 >
-                                    <ApplicationLogo className="flex w-16 sm:w-[72px] lg:w-[92px] h-auto" />
+                                    <ApplicationLogo className="flex w-8 sm:w-10 h-auto" />
                                 </Link>
                             </div>
 
