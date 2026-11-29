@@ -16,8 +16,8 @@ export default {
                 sans: ["Figtree", ...defaultTheme.fontFamily.sans],
             },
             colors: {
-                primary: "#4239AA",
-                secondary: "#ffd900",
+                primary: "#143B75",
+                secondary: "#A4C4F5",
                 black1: "#000000",
                 white1: "#ffffff",
                 green1: "#0be102",
