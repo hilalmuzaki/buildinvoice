@@ -43,7 +43,7 @@ export default function Index({ invoices, filters }) {
                 <div className="flex items-center justify-between gap-3">
                     <h2 className="text-lg sm:text-xl font-semibold text-gray-800">Invoices</h2>
                     <Link href={route('invoices.create')}>
-                        <PrimaryButton>+ New Invoice</PrimaryButton>
+                        <PrimaryButton>New Invoice</PrimaryButton>
                     </Link>
                 </div>
             }
