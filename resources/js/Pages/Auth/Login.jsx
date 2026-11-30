@@ -8,7 +8,7 @@ import { Head, Link, useForm } from "@inertiajs/react";
 
 export default function Login({ status, canResetPassword }) {
     const { data, setData, post, processing, errors, reset } = useForm({
-        user_id: "",
+        email: "",
         password: "",
         remember: false,
     });
@@ -47,20 +47,20 @@ export default function Login({ status, canResetPassword }) {
 
             <form onSubmit={submit} className="mt-10">
                 <div>
-                    <InputLabel htmlFor="user_id" value="Username or email" />
+                    <InputLabel htmlFor="email" value="Email" />
 
                     <TextInput
-                        id="user_id"
-                        type="text"
-                        name="user_id"
-                        value={data.user_id}
+                        id="email"
+                        type="email"
+                        name="email"
+                        value={data.email}
                         className="mt-1 block w-full"
-                        autoComplete="username"
+                        autoComplete="email"
                         isFocused={true}
-                        onChange={(e) => setData("user_id", e.target.value)}
+                        onChange={(e) => setData("email", e.target.value)}
                     />
 
-                    <InputError message={errors.user_id} className="mt-2" />
+                    <InputError message={errors.email} className="mt-2" />
                 </div>
 
                 <div className="mt-4">
