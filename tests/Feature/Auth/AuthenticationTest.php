@@ -17,12 +17,27 @@ class AuthenticationTest extends TestCase
         $response->assertStatus(200);
     }
 
-    public function test_users_can_authenticate_using_the_login_screen(): void
+    public function test_users_can_authenticate_using_the_login_screen_with_email(): void
     {
         $user = User::factory()->create();
 
         $response = $this->post('/login', [
-            'email' => $user->email,
+            'user_id' => $user->email,
+            'password' => 'password',
+        ]);
+
+        $this->assertAuthenticated();
+        $response->assertRedirect(route('invoices.index', absolute: false));
+    }
+
+    public function test_users_can_authenticate_using_the_login_screen_with_username(): void
+    {
+        $user = User::factory()->create([
+            'username' => 'johndoe',
+        ]);
+
+        $response = $this->post('/login', [
+            'user_id' => 'johndoe',
             'password' => 'password',
         ]);
 
@@ -35,12 +50,12 @@ class AuthenticationTest extends TestCase
         $user = User::factory()->create();
 
         $response = $this->post('/login', [
-            'email' => $user->email,
+            'user_id' => $user->email,
             'password' => 'wrong-password',
         ]);
 
         $this->assertGuest();
-        $response->assertSessionHasErrors('email');
+        $response->assertSessionHasErrors('user_id');
     }
 
     public function test_users_can_logout(): void

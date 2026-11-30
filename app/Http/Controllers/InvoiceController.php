@@ -7,6 +7,7 @@ use App\Models\InvoiceItem;
 use App\Models\InvoicePayment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 
 class InvoiceController extends Controller
@@ -92,40 +93,44 @@ class InvoiceController extends Controller
 
         $issueDate = Carbon::parse($validated['issue_date']);
 
-        $invoice = Invoice::create([
-            'user_id'        => $request->user()->id,
-            'invoice_number' => Invoice::generateNumber($issueDate),
-            'issue_date'     => $validated['issue_date'],
-            'due_date'       => $validated['due_date'] ?? null,
-            'client_name'    => $validated['client_name'],
-            'client_address' => $validated['client_address'] ?? null,
-            'client_email'   => $validated['client_email'] ?? null,
-            'client_phone'   => $validated['client_phone'] ?? null,
-            'currency'       => $validated['currency'],
-            'tax_rate'       => $validated['tax_rate'],
-            'status'         => $validated['status'],
-            'notes'          => $validated['notes'] ?? null,
-        ]);
-
-        foreach ($validated['items'] as $item) {
-            $invoice->items()->create([
-                'item_name'   => $item['item_name'],
-                'description' => $item['description'] ?? null,
-                'quantity'    => $item['quantity'],
-                'unit_price'  => $item['unit_price'],
+        $invoice = DB::transaction(function () use ($request, $validated, $issueDate) {
+            $invoice = Invoice::create([
+                'user_id'        => $request->user()->id,
+                'invoice_number' => Invoice::generateNumber($issueDate),
+                'issue_date'     => $validated['issue_date'],
+                'due_date'       => $validated['due_date'] ?? null,
+                'client_name'    => $validated['client_name'],
+                'client_address' => $validated['client_address'] ?? null,
+                'client_email'   => $validated['client_email'] ?? null,
+                'client_phone'   => $validated['client_phone'] ?? null,
+                'currency'       => $validated['currency'],
+                'tax_rate'       => $validated['tax_rate'],
+                'status'         => $validated['status'],
+                'notes'          => $validated['notes'] ?? null,
             ]);
-        }
 
-        if (!empty($validated['payments'])) {
-            foreach ($validated['payments'] as $payment) {
-                $invoice->payments()->create([
-                    'payment_method'     => $payment['payment_method'],
-                    'transaction_number' => $payment['transaction_number'] ?? null,
-                    'amount_paid'        => $payment['amount_paid'],
-                    'paid_at'            => $payment['paid_at'] ?? null,
+            foreach ($validated['items'] as $item) {
+                $invoice->items()->create([
+                    'item_name'   => $item['item_name'],
+                    'description' => $item['description'] ?? null,
+                    'quantity'    => $item['quantity'],
+                    'unit_price'  => $item['unit_price'],
                 ]);
             }
-        }
+
+            if (!empty($validated['payments'])) {
+                foreach ($validated['payments'] as $payment) {
+                    $invoice->payments()->create([
+                        'payment_method'     => $payment['payment_method'],
+                        'transaction_number' => $payment['transaction_number'] ?? null,
+                        'amount_paid'        => $payment['amount_paid'],
+                        'paid_at'            => $payment['paid_at'] ?? null,
+                    ]);
+                }
+            }
+
+            return $invoice;
+        });
 
         return redirect()->route('invoices.show', $invoice)
             ->with('success', 'Invoice created successfully.');
@@ -195,42 +200,44 @@ class InvoiceController extends Controller
             'payments.*.paid_at'             => ['nullable', 'date'],
         ]);
 
-        $invoice->update([
-            'issue_date'     => $validated['issue_date'],
-            'due_date'       => $validated['due_date'] ?? null,
-            'client_name'    => $validated['client_name'],
-            'client_address' => $validated['client_address'] ?? null,
-            'client_email'   => $validated['client_email'] ?? null,
-            'client_phone'   => $validated['client_phone'] ?? null,
-            'currency'       => $validated['currency'],
-            'tax_rate'       => $validated['tax_rate'],
-            'status'         => $validated['status'],
-            'notes'          => $validated['notes'] ?? null,
-        ]);
-
-        // Replace all items
-        $invoice->items()->delete();
-        foreach ($validated['items'] as $item) {
-            $invoice->items()->create([
-                'item_name'   => $item['item_name'],
-                'description' => $item['description'] ?? null,
-                'quantity'    => $item['quantity'],
-                'unit_price'  => $item['unit_price'],
+        DB::transaction(function () use ($invoice, $validated) {
+            $invoice->update([
+                'issue_date'     => $validated['issue_date'],
+                'due_date'       => $validated['due_date'] ?? null,
+                'client_name'    => $validated['client_name'],
+                'client_address' => $validated['client_address'] ?? null,
+                'client_email'   => $validated['client_email'] ?? null,
+                'client_phone'   => $validated['client_phone'] ?? null,
+                'currency'       => $validated['currency'],
+                'tax_rate'       => $validated['tax_rate'],
+                'status'         => $validated['status'],
+                'notes'          => $validated['notes'] ?? null,
             ]);
-        }
 
-        // Replace all payments
-        $invoice->payments()->delete();
-        if (!empty($validated['payments'])) {
-            foreach ($validated['payments'] as $payment) {
-                $invoice->payments()->create([
-                    'payment_method'     => $payment['payment_method'],
-                    'transaction_number' => $payment['transaction_number'] ?? null,
-                    'amount_paid'        => $payment['amount_paid'],
-                    'paid_at'            => $payment['paid_at'] ?? null,
+            // Replace all items
+            $invoice->items()->delete();
+            foreach ($validated['items'] as $item) {
+                $invoice->items()->create([
+                    'item_name'   => $item['item_name'],
+                    'description' => $item['description'] ?? null,
+                    'quantity'    => $item['quantity'],
+                    'unit_price'  => $item['unit_price'],
                 ]);
             }
-        }
+
+            // Replace all payments
+            $invoice->payments()->delete();
+            if (!empty($validated['payments'])) {
+                foreach ($validated['payments'] as $payment) {
+                    $invoice->payments()->create([
+                        'payment_method'     => $payment['payment_method'],
+                        'transaction_number' => $payment['transaction_number'] ?? null,
+                        'amount_paid'        => $payment['amount_paid'],
+                        'paid_at'            => $payment['paid_at'] ?? null,
+                    ]);
+                }
+            }
+        });
 
         return redirect()->route('invoices.show', $invoice)
             ->with('success', 'Invoice updated successfully.');

@@ -17,8 +17,8 @@ function formatNumber(val) {
 
 export default function Edit({ invoice, issuer }) {
     const { data, setData, put, processing, errors } = useForm({
-        issue_date:      invoice.issue_date ?? '',
-        due_date:        invoice.due_date ?? '',
+        issue_date:      invoice.issue_date ? String(invoice.issue_date).substring(0, 10) : '',
+        due_date:        invoice.due_date ? String(invoice.due_date).substring(0, 10) : '',
         client_name:     invoice.client_name ?? '',
         client_address:  invoice.client_address ?? '',
         client_email:    invoice.client_email ?? '',
@@ -297,6 +297,7 @@ export default function Edit({ invoice, issuer }) {
                                                     <TextInput className="w-full text-sm mt-0.5" value={pmt.transaction_number}
                                                         onChange={e => updatePayment(idx, 'transaction_number', e.target.value)}
                                                         placeholder="TXN-123456" />
+                                                    <InputError message={errors[`payments.${idx}.transaction_number`]} className="mt-0.5" />
                                                 </div>
                                                 <div>
                                                     <label className="text-xs text-gray-500">Amount Paid *</label>
@@ -308,6 +309,7 @@ export default function Edit({ invoice, issuer }) {
                                                     <label className="text-xs text-gray-500">Paid At</label>
                                                     <TextInput type="datetime-local" className="w-full text-sm mt-0.5"
                                                         value={pmt.paid_at} onChange={e => updatePayment(idx, 'paid_at', e.target.value)} />
+                                                    <InputError message={errors[`payments.${idx}.paid_at`]} className="mt-0.5" />
                                                 </div>
                                             </div>
                                         </div>

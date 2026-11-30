@@ -1,7 +1,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import PrimaryButton from '@/Components/PrimaryButton';
 import ApplicationLogo from '@/Components/ApplicationLogo';
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 
 const STATUS_STYLES = {
     draft:   'bg-gray-100 text-gray-600 border-gray-300',
@@ -20,10 +20,16 @@ function fmt(amount, currency) {
 
 function formatDate(str) {
     if (!str) return '—';
-    return new Date(str).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    const datePart = String(str).substring(0, 10);
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(datePart);
+    const d = match
+        ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+        : new Date(str);
+    return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 }
 
 export default function Show({ invoice }) {
+    const { flash } = usePage().props;
     const issuer = invoice.user;
     const currency = invoice.currency || 'USD';
 
@@ -82,6 +88,11 @@ export default function Show({ invoice }) {
 
             <div className="py-8 bg-gray-100 min-h-screen">
                 <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+                    {flash?.success && (
+                        <div className="mb-4 rounded-md bg-green-50 px-4 py-3 text-sm text-green-700 border border-green-200 print:hidden">
+                            {flash.success}
+                        </div>
+                    )}
                     <div className="invoice-paper rounded-lg bg-white shadow-sm border border-gray-200 p-5 sm:p-8 lg:p-12">
 
                         {/* ══════ HEADER ══════ */}

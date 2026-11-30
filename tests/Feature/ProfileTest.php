@@ -28,6 +28,7 @@ class ProfileTest extends TestCase
         $response = $this
             ->actingAs($user)
             ->patch('/profile', [
+                'username' => 'testuser',
                 'name' => 'Test User',
                 'email' => 'test@example.com',
             ]);
@@ -38,9 +39,31 @@ class ProfileTest extends TestCase
 
         $user->refresh();
 
+        $this->assertSame('testuser', $user->username);
         $this->assertSame('Test User', $user->name);
         $this->assertSame('test@example.com', $user->email);
         $this->assertNull($user->email_verified_at);
+    }
+
+    public function test_username_must_be_unique_when_updating_profile(): void
+    {
+        $otherUser = User::factory()->create(['username' => 'existinguser']);
+        $user = User::factory()->create(['username' => 'myuser']);
+
+        $response = $this
+            ->actingAs($user)
+            ->from('/profile')
+            ->patch('/profile', [
+                'username' => 'existinguser',
+                'name' => $user->name,
+                'email' => $user->email,
+            ]);
+
+        $response
+            ->assertSessionHasErrors('username')
+            ->assertRedirect('/profile');
+
+        $this->assertSame('myuser', $user->fresh()->username);
     }
 
     public function test_email_verification_status_is_unchanged_when_the_email_address_is_unchanged(): void

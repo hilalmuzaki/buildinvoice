@@ -23,8 +23,8 @@ class Invoice extends Model
     ];
 
     protected $casts = [
-        'issue_date' => 'date',
-        'due_date'   => 'date',
+        'issue_date' => 'date:Y-m-d',
+        'due_date'   => 'date:Y-m-d',
         'tax_rate'   => 'float',
     ];
 
@@ -97,6 +97,8 @@ class Invoice extends Model
         $existing = self::where('invoice_number', 'like', $prefix . '%')
             ->pluck('invoice_number')
             ->map(fn($n) => (int) substr($n, strlen($prefix)))
+            ->filter(fn($n) => $n > 0)
+            ->unique()
             ->sort()
             ->values()
             ->toArray();

@@ -287,6 +287,7 @@ export default function Create({ defaultIssueDate, suggestedNumber }) {
                                                     <TextInput className="w-full text-sm mt-0.5" value={pmt.transaction_number}
                                                         onChange={e => updatePayment(idx, 'transaction_number', e.target.value)}
                                                         placeholder="TXN-123456" />
+                                                    <InputError message={errors[`payments.${idx}.transaction_number`]} className="mt-0.5" />
                                                 </div>
                                                 <div>
                                                     <label className="text-xs text-gray-500">Amount Paid *</label>
@@ -298,6 +299,7 @@ export default function Create({ defaultIssueDate, suggestedNumber }) {
                                                     <label className="text-xs text-gray-500">Paid At</label>
                                                     <TextInput type="datetime-local" className="w-full text-sm mt-0.5"
                                                         value={pmt.paid_at} onChange={e => updatePayment(idx, 'paid_at', e.target.value)} />
+                                                    <InputError message={errors[`payments.${idx}.paid_at`]} className="mt-0.5" />
                                                 </div>
                                             </div>
                                         </div>
