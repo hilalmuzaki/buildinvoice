@@ -69,7 +69,7 @@ export default function Create({ defaultIssueDate, suggestedNumber }) {
             <Head title="New Invoice" />
 
             <div className="py-6 sm:py-8">
-                <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+                <div className="px-4 sm:px-6 lg:px-8">
                     <form onSubmit={handleSubmit} className="space-y-6">
 
                         {/* ── Section 1: Invoice Details ── */}
@@ -160,12 +160,11 @@ export default function Create({ defaultIssueDate, suggestedNumber }) {
 
                             {/* Column headers — desktop only */}
                             <div className="hidden lg:grid lg:grid-cols-12 gap-2 text-xs font-semibold text-gray-500 uppercase px-1 mb-1">
-                                <div className="col-span-4">Item Name</div>
+                                <div className="col-span-3">Item Name</div>
                                 <div className="col-span-3">Description</div>
                                 <div className="col-span-1 text-right">Qty</div>
                                 <div className="col-span-2 text-right">Unit Price</div>
-                                <div className="col-span-1 text-right">Amount</div>
-                                <div className="col-span-1"></div>
+                                <div className="col-span-2 text-right">Amount</div>
                             </div>
 
                             <div className="space-y-3">
@@ -187,7 +186,7 @@ export default function Create({ defaultIssueDate, suggestedNumber }) {
                                             <TextInput className="w-full text-sm" value={item.description}
                                                 onChange={e => updateItem(idx, 'description', e.target.value)} placeholder="Description (optional)" />
                                             <div className="grid grid-cols-3 gap-2">
-                                                <div>
+                                                <div className="col-span-1">
                                                     <label className="text-xs text-gray-500">Qty</label>
                                                     <NumericInput type="qty" className="w-full text-sm text-right mt-0.5"
                                                         value={item.quantity}
@@ -195,7 +194,7 @@ export default function Create({ defaultIssueDate, suggestedNumber }) {
                                                         placeholder="0" />
                                                     <InputError message={errors[`items.${idx}.quantity`]} className="mt-0.5" />
                                                 </div>
-                                                <div>
+                                                <div className="col-span-2">
                                                     <label className="text-xs text-gray-500">Unit Price</label>
                                                     <NumericInput type="money" className="w-full text-sm text-right mt-0.5"
                                                         value={item.unit_price}
@@ -203,7 +202,7 @@ export default function Create({ defaultIssueDate, suggestedNumber }) {
                                                         placeholder="0,00" />
                                                     <InputError message={errors[`items.${idx}.unit_price`]} className="mt-0.5" />
                                                 </div>
-                                                <div>
+                                                <div className="col-span-3">
                                                     <label className="text-xs text-gray-500">Amount</label>
                                                     <div className="mt-0.5 flex h-9 items-center justify-end text-sm font-semibold text-gray-800 bg-white border border-gray-300 rounded-md px-3">
                                                         {fmtMoney((Number(item.quantity) || 0) * (Number(item.unit_price) || 0))}
@@ -214,7 +213,7 @@ export default function Create({ defaultIssueDate, suggestedNumber }) {
 
                                         {/* Desktop: inline grid row */}
                                         <div className="hidden lg:grid lg:grid-cols-12 gap-2 items-start">
-                                            <div className="col-span-4">
+                                            <div className="col-span-3">
                                                 <TextInput className="w-full text-sm" value={item.item_name}
                                                     onChange={e => updateItem(idx, 'item_name', e.target.value)} placeholder="Item name" required />
                                                 <InputError message={errors[`items.${idx}.item_name`]} className="mt-0.5" />
@@ -237,7 +236,7 @@ export default function Create({ defaultIssueDate, suggestedNumber }) {
                                                     placeholder="0,00" />
                                                 <InputError message={errors[`items.${idx}.unit_price`]} className="mt-0.5" />
                                             </div>
-                                            <div className="col-span-1 flex items-center justify-end text-sm font-medium text-gray-700 pt-2">
+                                            <div className="col-span-2 flex items-center justify-end text-sm font-medium text-gray-700 pt-2">
                                                 {fmtMoney((Number(item.quantity) || 0) * (Number(item.unit_price) || 0))}
                                             </div>
                                             <div className="col-span-1 flex items-center justify-center pt-1">
