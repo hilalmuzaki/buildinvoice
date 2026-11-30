@@ -2,6 +2,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import PrimaryButton from '@/Components/PrimaryButton';
 import ApplicationLogo from '@/Components/ApplicationLogo';
 import { Head, Link, router, usePage } from '@inertiajs/react';
+import { fmtCurrency, fmtQty } from '@/utils/numericFormat';
 
 const STATUS_STYLES = {
     draft:   'bg-gray-100 text-gray-600 border-gray-300',
@@ -10,13 +11,6 @@ const STATUS_STYLES = {
     overdue: 'bg-red-50 text-red-700 border-red-300',
 };
 
-function fmt(amount, currency) {
-    return new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: currency || 'USD',
-        minimumFractionDigits: 2,
-    }).format(amount ?? 0);
-}
 
 function formatDate(str) {
     if (!str) return '—';
@@ -188,13 +182,13 @@ export default function Show({ invoice }) {
                                                 )}
                                             </td>
                                             <td className="px-4 py-3 text-right text-gray-700 border-b border-gray-100">
-                                                {parseFloat(item.quantity).toLocaleString()}
+                                                {fmtQty(item.quantity)}
                                             </td>
                                             <td className="px-4 py-3 text-right text-gray-700 border-b border-gray-100">
-                                                {fmt(item.unit_price, currency)}
+                                                {fmtCurrency(item.unit_price, currency)}
                                             </td>
                                             <td className="px-4 py-3 text-right font-medium text-gray-900 border-b border-gray-100">
-                                                {fmt(item.amount, currency)}
+                                                {fmtCurrency(item.amount, currency)}
                                             </td>
                                         </tr>
                                     ))}
@@ -208,15 +202,15 @@ export default function Show({ invoice }) {
                                 <div className="space-y-1 text-sm">
                                     <div className="flex justify-between text-gray-600 py-1">
                                         <span>Subtotal</span>
-                                        <span className="font-medium">{fmt(invoice.subtotal, currency)}</span>
+                                        <span className="font-medium">{fmtCurrency(invoice.subtotal, currency)}</span>
                                     </div>
                                     <div className="flex justify-between text-gray-600 py-1">
                                         <span>Tax ({invoice.tax_rate}%)</span>
-                                        <span className="font-medium">{fmt(invoice.tax_amount, currency)}</span>
+                                        <span className="font-medium">{fmtCurrency(invoice.tax_amount, currency)}</span>
                                     </div>
                                     <div className="flex justify-between border-t-2 border-gray-900 pt-2 font-bold text-base text-gray-900">
                                         <span>Total</span>
-                                        <span>{fmt(invoice.total, currency)}</span>
+                                        <span>{fmtCurrency(invoice.total, currency)}</span>
                                     </div>
                                 </div>
                             </div>
@@ -247,7 +241,7 @@ export default function Show({ invoice }) {
                                                         {pmt.paid_at ? formatDate(pmt.paid_at) : '—'}
                                                     </td>
                                                     <td className="px-4 py-2 text-right text-green-700 font-semibold">
-                                                        {fmt(pmt.amount_paid, currency)}
+                                                        {fmtCurrency(pmt.amount_paid, currency)}
                                                     </td>
                                                 </tr>
                                             ))}
@@ -260,11 +254,11 @@ export default function Show({ invoice }) {
                                     <div className="w-full max-w-xs space-y-1 text-sm">
                                         <div className="flex justify-between text-gray-600">
                                             <span>Total Paid</span>
-                                            <span className="font-medium text-green-700">− {fmt(invoice.total_paid, currency)}</span>
+                                            <span className="font-medium text-green-700">− {fmtCurrency(invoice.total_paid, currency)}</span>
                                         </div>
                                         <div className={`flex justify-between border-t-2 pt-2 font-bold text-base ${invoice.balance_due > 0.001 ? 'text-red-600 border-red-300' : 'text-green-700 border-green-300'}`}>
                                             <span>Balance Due</span>
-                                            <span>{fmt(invoice.balance_due, currency)}</span>
+                                            <span>{fmtCurrency(invoice.balance_due, currency)}</span>
                                         </div>
                                     </div>
                                 </div>

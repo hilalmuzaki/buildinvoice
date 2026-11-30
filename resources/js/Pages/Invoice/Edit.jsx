@@ -3,6 +3,8 @@ import PrimaryButton from '@/Components/PrimaryButton';
 import InputError from '@/Components/InputError';
 import InputLabel from '@/Components/InputLabel';
 import TextInput from '@/Components/TextInput';
+import NumericInput from '@/Components/NumericInput';
+import { fmtMoney, fmtQty } from '@/utils/numericFormat';
 import { Head, Link, useForm } from '@inertiajs/react';
 
 const CURRENCIES = ['USD', 'EUR', 'GBP', 'IDR', 'SGD', 'AUD', 'JPY', 'CNY'];
@@ -10,9 +12,8 @@ const CURRENCIES = ['USD', 'EUR', 'GBP', 'IDR', 'SGD', 'AUD', 'JPY', 'CNY'];
 const emptyItem = { item_name: '', description: '', quantity: 1, unit_price: 0 };
 const emptyPayment = { payment_method: '', transaction_number: '', amount_paid: 0, paid_at: '' };
 
-function formatNumber(val) {
-    const n = parseFloat(val) || 0;
-    return n.toFixed(2);
+function displayAmt(val) {
+    return fmtMoney(val);
 }
 
 export default function Edit({ invoice, issuer }) {
@@ -117,8 +118,9 @@ export default function Edit({ invoice, issuer }) {
                                 </div>
                                 <div>
                                     <InputLabel htmlFor="tax_rate" value="Tax Rate (%)" />
-                                    <TextInput id="tax_rate" type="number" min="0" max="100" step="0.01" className="mt-1 block w-full"
-                                        value={data.tax_rate} onChange={e => setData('tax_rate', e.target.value)} />
+                                    <NumericInput id="tax_rate" type="money" className="mt-1 block w-full"
+                                        value={data.tax_rate}
+                                        onChange={v => setData('tax_rate', v)} />
                                     <InputError message={errors.tax_rate} className="mt-1" />
                                 </div>
                             </div>
@@ -190,20 +192,22 @@ export default function Edit({ invoice, issuer }) {
                                             <div className="grid grid-cols-3 gap-2">
                                                 <div>
                                                     <label className="text-xs text-gray-500">Qty</label>
-                                                    <TextInput type="number" min="0.01" step="0.01" className="w-full text-sm text-right mt-0.5"
-                                                        value={item.quantity} onChange={e => updateItem(idx, 'quantity', e.target.value)} />
+                                                    <NumericInput type="qty" className="w-full text-sm text-right mt-0.5"
+                                                        value={item.quantity}
+                                                        onChange={v => updateItem(idx, 'quantity', v)} />
                                                     <InputError message={errors[`items.${idx}.quantity`]} className="mt-0.5" />
                                                 </div>
                                                 <div>
                                                     <label className="text-xs text-gray-500">Unit Price</label>
-                                                    <TextInput type="number" min="0" step="0.01" className="w-full text-sm text-right mt-0.5"
-                                                        value={item.unit_price} onChange={e => updateItem(idx, 'unit_price', e.target.value)} />
+                                                    <NumericInput type="money" className="w-full text-sm text-right mt-0.5"
+                                                        value={item.unit_price}
+                                                        onChange={v => updateItem(idx, 'unit_price', v)} />
                                                     <InputError message={errors[`items.${idx}.unit_price`]} className="mt-0.5" />
                                                 </div>
                                                 <div>
                                                     <label className="text-xs text-gray-500">Amount</label>
                                                     <div className="mt-0.5 flex h-9 items-center justify-end text-sm font-semibold text-gray-800 bg-white border border-gray-300 rounded-md px-3">
-                                                        {formatNumber((parseFloat(item.quantity) || 0) * (parseFloat(item.unit_price) || 0))}
+                                                        {displayAmt((parseFloat(item.quantity) || 0) * (parseFloat(item.unit_price) || 0))}
                                                     </div>
                                                 </div>
                                             </div>
@@ -221,17 +225,19 @@ export default function Edit({ invoice, issuer }) {
                                                     onChange={e => updateItem(idx, 'description', e.target.value)} placeholder="Description" />
                                             </div>
                                             <div className="col-span-1">
-                                                <TextInput type="number" min="0.01" step="0.01" className="w-full text-sm text-right"
-                                                    value={item.quantity} onChange={e => updateItem(idx, 'quantity', e.target.value)} />
+                                                <NumericInput type="qty" className="w-full text-sm text-right"
+                                                    value={item.quantity}
+                                                    onChange={v => updateItem(idx, 'quantity', v)} />
                                                 <InputError message={errors[`items.${idx}.quantity`]} className="mt-0.5" />
                                             </div>
                                             <div className="col-span-2">
-                                                <TextInput type="number" min="0" step="0.01" className="w-full text-sm text-right"
-                                                    value={item.unit_price} onChange={e => updateItem(idx, 'unit_price', e.target.value)} />
+                                                <NumericInput type="money" className="w-full text-sm text-right"
+                                                    value={item.unit_price}
+                                                    onChange={v => updateItem(idx, 'unit_price', v)} />
                                                 <InputError message={errors[`items.${idx}.unit_price`]} className="mt-0.5" />
                                             </div>
                                             <div className="col-span-1 flex items-center justify-end text-sm font-medium text-gray-700 pt-2">
-                                                {formatNumber((parseFloat(item.quantity) || 0) * (parseFloat(item.unit_price) || 0))}
+                                                {displayAmt((parseFloat(item.quantity) || 0) * (parseFloat(item.unit_price) || 0))}
                                             </div>
                                             <div className="col-span-1 flex items-center justify-center pt-1">
                                                 {data.items.length > 1 && (
@@ -254,15 +260,15 @@ export default function Edit({ invoice, issuer }) {
                                 <div className="w-full max-w-xs space-y-1 text-sm">
                                     <div className="flex justify-between text-gray-600">
                                         <span>Subtotal</span>
-                                        <span className="font-medium">{data.currency} {formatNumber(subtotal)}</span>
+                                        <span className="font-medium">{data.currency} {displayAmt(subtotal)}</span>
                                     </div>
                                     <div className="flex justify-between text-gray-600">
-                                        <span>Tax ({data.tax_rate || 0}%)</span>
-                                        <span className="font-medium">{data.currency} {formatNumber(taxAmount)}</span>
+                                        <span>Tax ({fmtQty(data.tax_rate || 0)}%)</span>
+                                        <span className="font-medium">{data.currency} {displayAmt(taxAmount)}</span>
                                     </div>
                                     <div className="flex justify-between border-t border-gray-200 pt-1 font-semibold text-gray-800 text-base">
                                         <span>Total</span>
-                                        <span>{data.currency} {formatNumber(total)}</span>
+                                        <span>{data.currency} {displayAmt(total)}</span>
                                     </div>
                                 </div>
                             </div>
@@ -301,8 +307,9 @@ export default function Edit({ invoice, issuer }) {
                                                 </div>
                                                 <div>
                                                     <label className="text-xs text-gray-500">Amount Paid *</label>
-                                                    <TextInput type="number" min="0" step="0.01" className="w-full text-sm mt-0.5"
-                                                        value={pmt.amount_paid} onChange={e => updatePayment(idx, 'amount_paid', e.target.value)} />
+                                                    <NumericInput type="money" className="w-full text-sm mt-0.5"
+                                                        value={pmt.amount_paid}
+                                                        onChange={v => updatePayment(idx, 'amount_paid', v)} />
                                                     <InputError message={errors[`payments.${idx}.amount_paid`]} className="mt-0.5" />
                                                 </div>
                                                 <div>
@@ -326,15 +333,15 @@ export default function Edit({ invoice, issuer }) {
                                     <div className="w-full max-w-xs space-y-1 text-sm">
                                         <div className="flex justify-between text-gray-600">
                                             <span>Invoice Total</span>
-                                            <span className="font-medium">{data.currency} {formatNumber(total)}</span>
+                                            <span className="font-medium">{data.currency} {displayAmt(total)}</span>
                                         </div>
                                         <div className="flex justify-between text-green-700">
                                             <span>Total Paid</span>
-                                            <span className="font-medium">− {data.currency} {formatNumber(totalPaid)}</span>
+                                            <span className="font-medium">− {data.currency} {displayAmt(totalPaid)}</span>
                                         </div>
                                         <div className={`flex justify-between border-t border-gray-200 pt-1 font-semibold text-base ${balanceDue > 0.001 ? 'text-red-600' : 'text-green-700'}`}>
                                             <span>Balance Due</span>
-                                            <span>{data.currency} {formatNumber(balanceDue)}</span>
+                                            <span>{data.currency} {displayAmt(balanceDue)}</span>
                                         </div>
                                     </div>
                                 </div>

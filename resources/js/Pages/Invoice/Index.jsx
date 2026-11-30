@@ -2,6 +2,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import PrimaryButton from '@/Components/PrimaryButton';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
+import { fmtCurrency } from '@/utils/numericFormat';
 
 const STATUS_STYLES = {
     draft:   'bg-gray-100 text-gray-700',
@@ -16,10 +17,6 @@ function StatusBadge({ status }) {
             {status}
         </span>
     );
-}
-
-function formatCurrency(amount, currency) {
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency: currency || 'USD' }).format(amount ?? 0);
 }
 
 export default function Index({ invoices, filters }) {
@@ -127,10 +124,10 @@ export default function Index({ invoices, filters }) {
                                                     <td className="px-4 py-3 text-gray-600 whitespace-nowrap">{inv.issue_date}</td>
                                                     <td className="px-4 py-3 text-gray-600 whitespace-nowrap">{inv.due_date ?? '—'}</td>
                                                     <td className="px-4 py-3 text-right text-gray-800 font-medium whitespace-nowrap">
-                                                        {formatCurrency(inv.total, inv.currency)}
+                                                        {fmtCurrency(inv.total, inv.currency)}
                                                     </td>
                                                     <td className={`px-4 py-3 text-right font-semibold whitespace-nowrap ${inv.balance_due > 0 ? 'text-red-600' : 'text-green-600'}`}>
-                                                        {formatCurrency(inv.balance_due, inv.currency)}
+                                                        {fmtCurrency(inv.balance_due, inv.currency)}
                                                     </td>
                                                     <td className="px-4 py-3">
                                                         <StatusBadge status={inv.status} />
@@ -182,8 +179,8 @@ export default function Index({ invoices, filters }) {
                                             <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-gray-500 mb-3">
                                                 <span>Issue: <span className="text-gray-700">{inv.issue_date}</span></span>
                                                 <span>Due: <span className="text-gray-700">{inv.due_date ?? '—'}</span></span>
-                                                <span>Total: <span className="font-semibold text-gray-800">{formatCurrency(inv.total, inv.currency)}</span></span>
-                                                <span>Balance: <span className={`font-semibold ${inv.balance_due > 0 ? 'text-red-600' : 'text-green-600'}`}>{formatCurrency(inv.balance_due, inv.currency)}</span></span>
+                                                <span>Total: <span className="font-semibold text-gray-800">{fmtCurrency(inv.total, inv.currency)}</span></span>
+                                                <span>Balance: <span className={`font-semibold ${inv.balance_due > 0 ? 'text-red-600' : 'text-green-600'}`}>{fmtCurrency(inv.balance_due, inv.currency)}</span></span>
                                             </div>
                                             <div className="flex gap-2">
                                                 <Link
