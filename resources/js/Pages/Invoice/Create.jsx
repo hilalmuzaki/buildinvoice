@@ -162,7 +162,7 @@ export default function Create({ defaultIssueDate, suggestedNumber }) {
                             <div className="hidden lg:grid lg:grid-cols-12 gap-2 text-xs font-semibold text-gray-500 uppercase px-1 mb-1">
                                 <div className="col-span-3">Item Name</div>
                                 <div className="col-span-3">Description</div>
-                                <div className="col-span-1 text-right">Qty</div>
+                                <div className="col-span-1 text-right">Quantity</div>
                                 <div className="col-span-2 text-right">Unit Price</div>
                                 <div className="col-span-2 text-right">Amount</div>
                             </div>
@@ -187,7 +187,7 @@ export default function Create({ defaultIssueDate, suggestedNumber }) {
                                                 onChange={e => updateItem(idx, 'description', e.target.value)} placeholder="Description (optional)" />
                                             <div className="grid grid-cols-3 gap-2">
                                                 <div className="col-span-1">
-                                                    <label className="text-xs text-gray-500">Qty</label>
+                                                    <label className="text-xs text-gray-500">Quantity</label>
                                                     <NumericInput type="qty" className="w-full text-sm text-right mt-0.5"
                                                         value={item.quantity}
                                                         onChange={v => updateItem(idx, 'quantity', v)}
